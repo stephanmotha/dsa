@@ -1,0 +1,43 @@
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        # memo = {}
+        # def dfs(i):
+        #     if i >= len(s):
+        #         return True
+        #     if i in memo:
+        #         return memo[i]
+            
+        #     for word in wordDict:
+        #         if s[i:i+len(word)] == word:
+        #             if dfs(i+len(word)):
+        #                 memo[i] = True
+        #                 return True
+        #     memo[i] = False
+        #     return False
+
+
+        # return dfs(0)
+
+        dp = [False] * (len(s) + 1)
+        dp[0] = True
+
+        for i in range(1, len(s)+1):
+            for word in wordDict:
+                if i >= len(word) and s[i-len(word):i] == word:
+                    print("hi")
+                    dp[i] = dp[i-len(word)]
+                    if dp[i]:
+                        break
+        print(dp)
+
+        return dp[len(s)]
+
+
+
+
+
+                
+   
+
+
+        
